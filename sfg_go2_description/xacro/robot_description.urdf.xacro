@@ -3,6 +3,6 @@
   <xacro:include filename="$(find sfg_go2_description)/xacro/robot_description.xacro" />
 
   <xacro:go2_robot_description>
-    <origin rpy="0 0 0" xyz="0 0 0" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
   </xacro:go2_robot_description>
 </robot>
