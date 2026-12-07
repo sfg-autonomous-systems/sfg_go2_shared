@@ -7,6 +7,7 @@
     <xacro:include filename="$(find sfg_peripherals_description)/xacro/base_marker_tree.xacro" />
     <xacro:include filename="$(find sfg_peripherals_description)/xacro/intel_realsense_d435.xacro" />
     <xacro:include filename="$(find sfg_peripherals_description)/xacro/livox_mid360.xacro" />
+    <xacro:include filename="$(find sfg_peripherals_description)/xacro/te_ant_w63_cw_rcs_rps.xacro" />
 
     <xacro:if value="${parent != ''}">
       <joint name="${name}_joint" type="fixed">
@@ -61,24 +62,24 @@
 
     <!-- camera head -->
     <xacro:intel_realsense_d435 name="camera_head" parent="head_assembly_mount">
-      <origin xyz="0.06081 0.00001 0.00946" rpy="0 ${0.5 * pi} 0" />
+      <origin xyz="0.06081 0.00001 0.00946" rpy="${0.5 * pi} 0 ${0.5 * pi}" />
     </xacro:intel_realsense_d435>
 
     <!-- tracker head -->
     <xacro:base_marker_tree name="tracker_head" parent="head_assembly_mount">
-      <origin xyz="0 0 0.01396" rpy="0 0 0" />
+      <origin xyz="0 0 0.01396" rpy="0 0 ${0.5 * pi}" />
     </xacro:base_marker_tree>
 
     <!-- extension dock -->
     <joint name="extension_dock_joint" type="fixed">
       <parent link="${name}" />
       <child link="extension_dock" />
-      <origin xyz="-0.01896 0 0.05699" rpy="0 0 0" />
+      <origin xyz="-0.01896 0 0.05699" rpy="0 0 ${0.5 * pi}" />
     </joint>
 
     <link name="extension_dock">
       <visual>
-        <origin xyz="0 0 0" rpy="${0.5 * pi} 0 ${0.5 * pi}" />
+        <origin xyz="0 0 0" rpy="${0.5 * pi} 0 0" />
         <geometry>
           <mesh filename="package://sfg_go2_description/mesh/extension_dock.glb" />
         </geometry>
@@ -87,7 +88,26 @@
 
     <!-- lidar back -->
     <xacro:livox_mid360 name="lidar_back" parent="extension_dock">
-      <origin xyz="-0.0531 0 0.0537" rpy="0 0 ${pi}" />
+      <origin xyz="0 0.0531 0.0537" rpy="0 0 0" />
     </xacro:livox_mid360>
+
+    <!-- wifi module -->
+    <joint name="wifi_module_joint" type="fixed">
+      <parent link="extension_dock" />
+      <child link="wifi_module" />
+      <origin xyz="0.02326 -0.00765 0.06455" rpy="${pi} 0 ${pi}" />
+    </joint>
+
+    <link name="wifi_module" />
+
+    <!-- main wifi antenna -->
+    <xacro:te_ant_w63_cw_rcs_rps name="main_wifi_antenna" parent="extension_dock">
+      <origin xyz="-0.0302 -0.09039 0.0601" rpy="${0.5 * pi} 0 ${-0.5 * pi}" />
+    </xacro:te_ant_w63_cw_rcs_rps>
+
+    <!-- auxiliary wifi antenna -->
+    <xacro:te_ant_w63_cw_rcs_rps name="auxiliary_wifi_antenna" parent="extension_dock">
+      <origin xyz="0.0302 -0.09039 0.0601" rpy="${0.5 * pi} 0 ${0.5 * pi}" />
+    </xacro:te_ant_w63_cw_rcs_rps>
   </xacro:macro>
 </robot>
