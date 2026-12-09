@@ -88,7 +88,7 @@
 
     <!-- lidar back -->
     <xacro:livox_mid360 name="lidar_back" parent="extension_dock">
-      <origin xyz="0 0.0531 0.0537" rpy="0 0 0" />
+      <origin xyz="0 0.0531 0.0537" rpy="0 0 -${0.5 * pi}" />
     </xacro:livox_mid360>
 
     <!-- wifi module -->
