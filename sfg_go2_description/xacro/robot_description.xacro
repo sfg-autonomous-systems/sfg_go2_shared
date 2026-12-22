@@ -19,7 +19,6 @@
 
     <link name="${name}">
       <visual>
-        <origin xyz="0 0 0" rpy="${0.5 * pi} 0 0" />
         <geometry>
           <mesh filename="package://sfg_go2_description/mesh/base_link.glb" />
         </geometry>
@@ -52,7 +51,7 @@
 
     <link name="head_assembly_mount">
       <visual>
-        <origin xyz="0 0 0" rpy="${0.5 * pi} 0 ${0.5 * pi}" />
+        <origin xyz="0 0 0" rpy="0 0 ${0.5 * pi}" />
         <geometry>
           <mesh
             filename="package://sfg_go2_description/mesh/head_assembly_mount.glb" />
@@ -79,7 +78,6 @@
 
     <link name="extension_dock">
       <visual>
-        <origin xyz="0 0 0" rpy="${0.5 * pi} 0 0" />
         <geometry>
           <mesh filename="package://sfg_go2_description/mesh/extension_dock.glb" />
         </geometry>
